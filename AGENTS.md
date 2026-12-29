@@ -28,6 +28,14 @@ Cloud sessions often start on their own `claude/...` branch. The commands above
 still sync with `master` from there. If the session isn't allowed to push to
 `master`, push its branch and tell me it still needs merging.
 
+## Skills
+
+Reusable workflows live in `.claude/skills/<name>/SKILL.md`. When I ask for one
+by name or describe what it does, read its `SKILL.md` and follow it.
+
+- `handoff`: write up the current work so a new chat can continue it, or resume
+  from an earlier write-up in `handoffs/`.
+
 ## Be careful
 
 - If a pull fails or conflicts, don't discard either side or force-push. Merge

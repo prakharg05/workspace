@@ -30,7 +30,10 @@ still sync with `master` from there. If the session isn't allowed to push to
 
 ## Skills
 
-Reusable workflows live in `.claude/skills/<name>/SKILL.md`. When I ask for one
+This workspace is agent-agnostic: keep instructions and workflows in plain
+Markdown that any agent can follow, not in one tool's own folder.
+
+Reusable workflows live in `.agents/skills/<name>/SKILL.md`. When I ask for one
 by name or describe what it does, read its `SKILL.md` and follow it.
 
 - `handoff`: write up the current work so a new chat can continue it, or resume

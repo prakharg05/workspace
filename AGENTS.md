@@ -1,28 +1,39 @@
 # AGENTS.md
 
-Guidance for AI coding agents working in this repository.
+Hi, I'm [your name]. This is my general-purpose workspace: one folder with many
+subfolders for my analyses, docs, strategy, and ongoing thinking.
 
-## Project status
+## Why syncing matters
 
-This repository has no code yet: no language, framework, or tooling has been
-chosen. Don't assume a stack; ask if the task doesn't make it clear.
+I work here from more than one place: Claude Code on my personal laptop, and
+cloud sessions (often from my phone) when I'm away from it. This private GitHub
+repository keeps them the same. Anything not pushed is invisible to my next
+session, so every session must start from the latest state and leave its work
+on GitHub.
 
-Whoever adds the first code should replace this section with what the project
-does, and fill in the sections below in the same change.
+`master` is the shared copy. Work left only on another branch is not synced.
 
-## Commands
+## Sync routine
 
-None yet. Record the exact install, run, test (including a single test), and
-lint commands here once they exist and have been run successfully.
+The same in local and cloud sessions:
 
-## Architecture
+1. **Start:** before reading or changing anything, run
+   `git pull --no-rebase origin master`.
+2. **After each meaningful step** (a doc drafted, an analysis updated, a
+   decision recorded): commit with a short, clear message, pull again as above,
+   then run `git push origin HEAD:master`. Don't wait for me to ask.
+3. **End:** check that nothing is left uncommitted or unpushed.
 
-None yet. Describe the parts that aren't obvious from the file tree: how the
-main components fit together, and where new code should go.
+Cloud sessions often start on their own `claude/...` branch. The commands above
+still sync with `master` from there. If the session isn't allowed to push to
+`master`, push its branch and tell me it still needs merging.
 
-## Working here
+## Be careful
 
-- Keep changes scoped to the task.
-- Run the tests and linter, once they exist, before calling work done.
-- Never commit secrets or `.env` files.
-- Update this file when a command or convention it describes changes.
+- If a pull fails or conflicts, don't discard either side or force-push. Merge
+  if the answer is obvious; otherwise ask me.
+- If uncommitted changes from earlier work are already there, keep them and
+  tell me.
+- Never commit secrets, passwords, or `.env` files.
+
+This file is a work in progress. Keep it short.
